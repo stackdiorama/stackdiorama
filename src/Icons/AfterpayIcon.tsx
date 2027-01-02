@@ -1,0 +1,23 @@
+import type { IconProps } from "./types";
+import { safeIconProps } from "./SafeIconProps";
+import { paymentMono } from "./PaymentMono";
+
+export interface AfterpayIconProps extends IconProps {
+  variant?: "mono" | "original";
+}
+
+/* Afterpay official mark: mint #B2FCE4 circle with the black
+   chain glyph. Mono renders the circle and chain in one
+   currentColor with the chain knocked out by opacity. */
+const artwork = "<circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#B2FCE4\"/><path fill=\"#000000\" d=\"M13.236 4.924a2.21 2.21 0 0 1 1.15.299l4.457 2.557c1.495.857 1.495 3.013 0 3.87l-4.457 2.558c-1.488.854-3.342-.22-3.342-1.935v-.34a.441.441 0 0 0-.66-.383L6.287 13.9a.441.441 0 0 0 0 .765l4.096 2.35a.44.44 0 0 0 .661-.382v-.685c0-.333.36-.542.649-.376l1.041.597a.441.441 0 0 1 .222.383v.29c0 1.715-1.854 2.789-3.342 1.935L5.157 16.22c-1.495-.857-1.495-3.013 0-3.87l4.457-2.558c1.488-.854 3.342.22 3.342 1.935v.34c0 .34.366.551.66.383l4.097-2.35a.441.441 0 0 0 0-.765l-4.096-2.351a.441.441 0 0 0-.661.382v.685c0 .333-.36.541-.649.375l-1.041-.597a.442.442 0 0 1-.222-.383v-.29c0-1.285 1.043-2.21 2.192-2.233z\"/>";
+
+export function AfterpayIcon({ size = 24, width, height, variant = "mono", style, ...props }: AfterpayIconProps) {
+  const html = variant === "original" ? artwork : paymentMono(artwork);
+  return (
+    <svg viewBox="0 0 24 24" width={width ?? (typeof size === "number" ? size * 1.0 : size)} height={height ?? size}
+      preserveAspectRatio="xMidYMid meet" aria-hidden="true" fill="currentColor"
+      style={{ color: variant === "original" ? "#282D35" : undefined, ...style }}
+      dangerouslySetInnerHTML={{ __html: html }} {...safeIconProps(props)} />
+  );
+}
+export default AfterpayIcon;

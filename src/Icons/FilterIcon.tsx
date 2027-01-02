@@ -1,0 +1,17 @@
+import type { IconProps } from "./types";
+import { safeIconProps } from "./SafeIconProps";
+
+export type FilterIconProps = IconProps;
+
+/* Drawn from scratch for Stackdiorama; own proportions, no library glyph copied. */
+export function FilterIcon({ size, width, height, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={width ?? size ?? "1em"} height={height ?? size ?? "1em"} fill="none"
+      stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"
+      preserveAspectRatio="xMidYMid meet" aria-hidden="true" {...safeIconProps(props)}>
+      <path d="M3.4 5h17.2l-6.4 7.4v5.2l-4.4 2v-7.2Z" />
+      <path d="M7.4 8h9.2" />
+    </svg>
+  );
+}
+export default FilterIcon;

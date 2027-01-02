@@ -1,0 +1,25 @@
+import { useId } from "react";
+import type { IconProps } from "./types";
+import { safeIconProps } from "./SafeIconProps";
+
+export interface GatsbyIconProps extends IconProps {
+  variant?: "mono" | "original";
+}
+
+/* Official Gatsby logo artwork via Devicon 2.18 (MIT); trademark belongs to its owner. Original keeps the real brand colours; mono is currentColor
+   with near-white glyph shapes knocked out so they stay readable. */
+const originalArtwork = "<g transform=\"translate(1.000 1.000) scale(0.17188)\"><path fill=\"#64328B\" d=\"M64 0C28.7 0 0 28.7 0 64s28.7 64 64 64 64-28.7 64-64S99.3 0 64 0zM13.2 64L64 114.8c-28.1 0-50.8-22.7-50.8-50.8zm62.2 49.5l-60.9-61C19.7 30 39.9 13.2 64 13.2c16.6 0 31.3 7.9 40.5 20.2L97 40.6c-7.3-10.4-19.3-17.1-33-17.1-17.6 0-32.5 11.2-38.1 26.8C33.1 57 75.4 98.8 78.1 102c12.7-4.7 22.3-15.5 25.4-28.9H81.9v-9.4l33 .2c-.1 24.3-16.9 44.5-39.5 49.6z\" /></g>";
+const monoArtwork = "<g transform=\"translate(1.000 1.000) scale(0.17188)\"><path fill=\"currentColor\" d=\"M64 0C28.7 0 0 28.7 0 64s28.7 64 64 64 64-28.7 64-64S99.3 0 64 0zM13.2 64L64 114.8c-28.1 0-50.8-22.7-50.8-50.8zm62.2 49.5l-60.9-61C19.7 30 39.9 13.2 64 13.2c16.6 0 31.3 7.9 40.5 20.2L97 40.6c-7.3-10.4-19.3-17.1-33-17.1-17.6 0-32.5 11.2-38.1 26.8C33.1 57 75.4 98.8 78.1 102c12.7-4.7 22.3-15.5 25.4-28.9H81.9v-9.4l33 .2c-.1 24.3-16.9 44.5-39.5 49.6z\" fill-opacity=\"0.87\" /></g>";
+
+export function GatsbyIcon({ size = 24, width, height, variant = "mono", ...props }: GatsbyIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const artwork = (variant === "original" ? originalArtwork : monoArtwork)
+    .replace(/id="([^"]+)"/g, `id="${uid}-$1"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#${uid}-$1)`);
+  return (
+    <svg viewBox="0 0 24 24" width={width ?? size} height={height ?? size}
+      preserveAspectRatio="xMidYMid meet" aria-hidden="true"
+      dangerouslySetInnerHTML={{ __html: artwork }} {...safeIconProps(props)} />
+  );
+}
+export default GatsbyIcon;

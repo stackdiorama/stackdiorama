@@ -1,0 +1,97 @@
+/* Stackdiorama theme for Tailwind CSS v4.
+   Import after "tailwindcss" in your entry CSS:
+     @import "tailwindcss";
+     @import "@stackdio/stackdiorama/theme.css";
+     @import "@stackdio/stackdiorama/styles.css";
+   Tokens map to Tailwind utilities: bg-stackdiorama-coral,
+   text-stackdiorama-text, border-stackdiorama-border, rounded-stackdiorama,
+   shadow-stackdiorama, font-stackdiorama, font-stackdiorama-mono,
+   text-stackdiorama-md, p-stackdiorama-4, size-stackdiorama-icon-md,
+   ease-stackdiorama, stackdiorama-md:flex (breakpoints). */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(
+      :root:not([data-theme="light"]):not([data-theme="dark"]),
+      :root:not([data-theme="light"]) *:not([data-theme="light"], [data-theme="light"] *, [data-theme="dark"], [data-theme="dark"] *)
+    ) {
+      @slot;
+    }
+  }
+  &:where([data-theme="dark"], [data-theme="dark"] *:not([data-theme="light"], [data-theme="light"] *)) {
+    @slot;
+  }
+}
+
+@theme inline {
+  --color-stackdiorama-coral: var(--stackdiorama-coral);
+  --color-stackdiorama-orange: var(--stackdiorama-orange);
+  --color-stackdiorama-gold: var(--stackdiorama-gold);
+  --color-stackdiorama-teal: var(--stackdiorama-teal);
+  --color-stackdiorama-slate: var(--stackdiorama-slate);
+  --color-stackdiorama-surface: var(--stackdiorama-surface);
+  --color-stackdiorama-text: var(--stackdiorama-text);
+  --color-stackdiorama-muted: var(--stackdiorama-muted);
+  --color-stackdiorama-border: var(--stackdiorama-border);
+  --color-stackdiorama-danger: var(--stackdiorama-danger);
+  --color-stackdiorama-coral-dark: var(--stackdiorama-coral-dark);
+  --color-stackdiorama-coral-strong: var(--stackdiorama-coral-strong);
+  --color-stackdiorama-coral-text: var(--stackdiorama-coral-text);
+  --color-stackdiorama-on-coral: var(--stackdiorama-on-coral);
+  --color-stackdiorama-teal-light: var(--stackdiorama-teal-light);
+  --color-stackdiorama-bg: var(--stackdiorama-bg);
+  --color-stackdiorama-surface-2: var(--stackdiorama-surface-2);
+  --color-stackdiorama-faint: var(--stackdiorama-faint);
+  --color-stackdiorama-border-2: var(--stackdiorama-border-2);
+  --color-stackdiorama-ok: var(--stackdiorama-ok);
+  --color-stackdiorama-warn: var(--stackdiorama-warn);
+  --font-stackdiorama: var(--stackdiorama-font);
+  --font-stackdiorama-display: var(--stackdiorama-font-display);
+  --font-stackdiorama-serif: var(--stackdiorama-font-serif);
+  --font-stackdiorama-mono: var(--stackdiorama-font-mono);
+  --text-stackdiorama-sm: var(--stackdiorama-font-size-sm);
+  --text-stackdiorama-sm--line-height: 1.45;
+  --text-stackdiorama-md: var(--stackdiorama-font-size-md);
+  --text-stackdiorama-md--line-height: 1.5;
+  --text-stackdiorama-lg: var(--stackdiorama-font-size-lg);
+  --text-stackdiorama-lg--line-height: 1.45;
+  --text-stackdiorama-xl: var(--stackdiorama-font-size-xl);
+  --text-stackdiorama-xl--line-height: 1.2;
+  --spacing-stackdiorama-1: var(--stackdiorama-space-1);
+  --spacing-stackdiorama-2: var(--stackdiorama-space-2);
+  --spacing-stackdiorama-3: var(--stackdiorama-space-3);
+  --spacing-stackdiorama-4: var(--stackdiorama-space-4);
+  --spacing-stackdiorama-5: var(--stackdiorama-space-5);
+  --spacing-stackdiorama-6: var(--stackdiorama-space-6);
+  --spacing-stackdiorama-icon-sm: var(--stackdiorama-icon-sm);
+  --spacing-stackdiorama-icon-md: var(--stackdiorama-icon-md);
+  --spacing-stackdiorama-icon-lg: var(--stackdiorama-icon-lg);
+  --radius-stackdiorama-sm: var(--stackdiorama-radius-sm);
+  --radius-stackdiorama: var(--stackdiorama-radius);
+  --radius-stackdiorama-lg: var(--stackdiorama-radius-lg);
+  --radius-stackdiorama-xl: var(--stackdiorama-radius-xl);
+  --radius-stackdiorama-hero: var(--stackdiorama-radius-hero);
+  --radius-stackdiorama-pill: var(--stackdiorama-radius-pill);
+  --shadow-stackdiorama: var(--stackdiorama-shadow);
+  --shadow-stackdiorama-lg: var(--stackdiorama-shadow-lg);
+  --shadow-stackdiorama-card: var(--stackdiorama-shadow-card);
+  --shadow-stackdiorama-raised: var(--stackdiorama-shadow-raised);
+  --shadow-stackdiorama-overlay: var(--stackdiorama-shadow-overlay);
+  --ease-stackdiorama: var(--stackdiorama-ease);
+  --color-stackdiorama-player-bg: var(--stackdiorama-player-bg);
+  --color-stackdiorama-player-ink: var(--stackdiorama-player-ink);
+  --color-stackdiorama-player-muted: var(--stackdiorama-player-muted);
+  --color-stackdiorama-player-faint: var(--stackdiorama-player-faint);
+  --color-stackdiorama-player-line: var(--stackdiorama-player-line);
+  --color-stackdiorama-player-hover: var(--stackdiorama-player-hover);
+  --color-stackdiorama-player-track: var(--stackdiorama-player-track);
+  --color-stackdiorama-player-wave: var(--stackdiorama-player-wave);
+  --color-stackdiorama-player-border: var(--stackdiorama-player-border);
+  --color-stackdiorama-player-on: var(--stackdiorama-player-on);
+  --color-stackdiorama-toast-bg: var(--stackdiorama-toast-bg);
+  --color-stackdiorama-toast-ink: var(--stackdiorama-toast-ink);
+  --color-stackdiorama-toast-border: var(--stackdiorama-toast-border);
+  --color-stackdiorama-toast-icon: var(--stackdiorama-toast-icon);
+  --breakpoint-stackdiorama-sm: 35rem;
+  --breakpoint-stackdiorama-md: 45rem;
+  --breakpoint-stackdiorama-lg: 53.75rem;
+}

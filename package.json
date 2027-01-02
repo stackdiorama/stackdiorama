@@ -1,0 +1,122 @@
+{
+  "bugs": {
+    "url": "https://github.com/stackdiorama/stackdiorama/issues"
+  },
+  "description": "Stackdiorama - Stackdio UI components for React",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.25.12",
+    "eslint": "^10.17.0",
+    "mocha": "^11.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.79.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./styles.css": "./dist/styles.css",
+    "./Icons": {
+      "types": "./dist/Icons/index.d.ts",
+      "import": "./dist/Icons/index.js",
+      "default": "./dist/Icons/index.js"
+    },
+    "./Icons/*": {
+      "types": "./dist/Icons/*.d.ts",
+      "import": "./dist/Icons/*.js",
+      "default": "./dist/Icons/*.js"
+    },
+    "./icons/*": {
+      "types": "./dist/Icons/*.d.ts",
+      "import": "./dist/Icons/*.js",
+      "default": "./dist/Icons/*.js"
+    },
+    "./Components/*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "default": "./dist/*.js"
+    },
+    "./components/*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "default": "./dist/*.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "default": "./dist/*.js"
+    },
+    "./tailwind.css": "./dist/tailwind.css",
+    "./theme.css": "./dist/theme.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "homepage": "https://stackdiorama.github.io/",
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "stackdio",
+    "stackdiorama"
+  ],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "name": "@stackdio/stackdiorama",
+  "peerDependencies": {
+    "react": ">=18",
+    "tailwindcss": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stackdiorama/stackdiorama.git"
+  },
+  "scripts": {
+    "prebuild": "node scripts/clean-dist.mjs",
+    "build": "tsc -p tsconfig.build.json && node scripts/postbuild.mjs && node scripts/build-css.mjs",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test",
+    "pretest": "npm run build",
+    "test": "mocha --timeout 5000 \"test/**/*.test.mjs\"",
+    "lint": "eslint ."
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "version": "1.0.0",
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "codemirror": "^6.0.2"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  }
+}

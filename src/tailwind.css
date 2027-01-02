@@ -1,0 +1,12 @@
+/* Stackdiorama Tailwind CSS v4 integration.
+   Usage in your app entry CSS:
+     @import "@stackdio/stackdiorama/tailwind.css";
+   That pulls in Tailwind v4, maps Stackdio tokens into the Tailwind
+   theme (bg-stackdiorama-coral, text-stackdiorama-muted, rounded-stackdiorama, font-stackdiorama, ...), and
+   loads the component stylesheet. If you already import "tailwindcss"
+   yourself, import "@stackdio/stackdiorama/theme.css" after it instead
+   to avoid importing Tailwind twice. */
+@import "tailwindcss";
+@source "./**/*.{ts,tsx}";
+@import "./theme.css";
+@import "./styles.css";

@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "declaration": true,
+    "declarationMap": false,
+    "sourceMap": false
+  },
+  "extends": "./tsconfig.json",
+  "include": [
+    "src"
+  ]
+}
