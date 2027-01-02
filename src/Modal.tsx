@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { CloseIcon } from "./Icons/CloseIcon";
 import { customStyle, optionalColor, safeBackground, safeGradient } from "./customize";
-import { useOverlayFocus } from "./overlayFocus";
+import { overlayAttributes, useOverlayFocus } from "./overlayFocus";
 
 export { Drawer } from "./Drawer";
 export type { DrawerProps } from "./Drawer";
@@ -134,10 +134,9 @@ export function Modal(props: ModalProps) {
   return (
     <div className="fixed inset-[0] z-[100] flex items-center justify-center p-[1.125rem] [background:rgba(20,23,28,.55)] [backdrop-filter:blur(0.25rem)]"
       role="presentation" onClick={closeOnBackdrop && closable ? requestClose : undefined}>
-      <div ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true"
+      <div {...overlayAttributes(attributes)} ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         aria-describedby={description ? descriptionId : undefined}
-        {...attributes}
         className={`stackdiorama-modal [width:min(28.75rem,100%)] rounded-[1rem] p-[1.625rem] [max-height:88dvh] overflow-auto [background:var(--stackdiorama-surface)] [color:var(--stackdiorama-text)] [box-shadow:var(--stackdiorama-shadow-lg)] [font-family:var(--stackdiorama-font)] [transition:opacity_.25s_ease,transform_.25s_ease] outline-none ${className} ${attributes?.className ?? ""}`.trim()}
       style={panelStyle(props, {
         opacity: entered ? 1 : 0,

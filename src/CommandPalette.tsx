@@ -9,7 +9,7 @@ import { KeyEscIcon } from "./Icons/KeyEscIcon";
 import { KeyTabIcon } from "./Icons/KeyTabIcon";
 import { SearchIcon } from "./Icons/SearchIcon";
 import { customStyle, optionalColor, safeBackground, safeGradient } from "./customize";
-import { useOverlayFocus } from "./overlayFocus";
+import { overlayAttributes, useOverlayFocus } from "./overlayFocus";
 
 export interface CommandItem {
   id: string;
@@ -240,18 +240,14 @@ export function CommandPalette({
   useOverlayFocus(isOpen, panelRef, {
     trap: false,
     initialFocus: false,
+    lockScroll: true,
     onEscape: () => { if (closeOnEscape) setOpenRef.current(false); },
   });
 
   useEffect(() => {
     if (!isOpen) return;
     const timer = setTimeout(() => inputRef.current?.focus(), 30);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      clearTimeout(timer);
-      document.body.style.overflow = previousOverflow;
-    };
+    return () => clearTimeout(timer);
   }, [isOpen]);
 
   useEffect(() => {
@@ -422,7 +418,7 @@ export function CommandPalette({
         backdropPress.current = false;
         if (closeOnBackdrop && pressedBackdrop && event.target === event.currentTarget) setOpen(false);
       }}>
-      <div ref={panelRef} role="dialog" aria-modal="true" aria-label={label} {...attributes}
+      <div {...overlayAttributes(attributes)} ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label}
         className={`stackdiorama-command-palette stackdiorama-command-palette--${variant} stackdiorama-command-palette--${size} ${sizeClasses[size].panel} overflow-hidden ${variantClasses[variant]} [color:var(--stackdiorama-text)] [box-shadow:var(--stackdiorama-shadow-lg)] [font-family:var(--stackdiorama-font)] ${className} ${attributes?.className ?? ""}`.trim()}
         style={panelStyle}
         onMouseDown={(event) => {

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties, HTMLAttributes, MouseEvent, PointerEvent, ReactNode } from "react";
 import { CloseIcon } from "./Icons/CloseIcon";
 import { customStyle, optionalColor, safeBackground, safeGradient } from "./customize";
-import { useOverlayFocus } from "./overlayFocus";
+import { overlayAttributes, useOverlayFocus } from "./overlayFocus";
 
 type Attributes = HTMLAttributes<HTMLElement> & Record<`data-${string}`, string | number | boolean | undefined>;
 
@@ -205,10 +205,9 @@ export function Drawer(props: DrawerProps) {
         }}
         className={`stackdiorama-drawer__backdrop absolute inset-[0] [background:rgba(20,23,28,.45)] ${backdropClassName}`.trim()}
         style={{ opacity: scrimOpacity, transition: dragging ? "none" : "opacity .3s", ...backdropStyle }} />
-      <div ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true"
+      <div {...overlayAttributes(attributes)} ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        {...attributes}
         className={`stackdiorama-drawer__panel fixed top-[0] bottom-[0] ${side === "left" ? "left-[0]" : "right-[0]"} [width:min(16.375rem,92vw)] p-[1.125rem] overflow-y-auto [background:var(--stackdiorama-surface)] [color:var(--stackdiorama-text)] [box-shadow:var(--stackdiorama-shadow-lg)] [font-family:var(--stackdiorama-font)] [touch-action:pan-y] ${dragging ? "cursor-grabbing [transition:none]" : "cursor-grab [transition:transform_.35s_cubic-bezier(.2,.9,.3,1)]"} outline-none [&_button]:cursor-pointer ${className} ${attributes?.className ?? ""}`.trim()}
         style={{ ...panelStyle, ...style, transform }}
         onClick={(event) => attributes?.onClick?.(event)}

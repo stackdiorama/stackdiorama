@@ -3,7 +3,7 @@ import type { CSSProperties, HTMLAttributes, PointerEvent, ReactNode } from "rea
 import { AlertIcon } from "./Icons/AlertIcon";
 import { CloseIcon } from "./Icons/CloseIcon";
 import { customStyle, optionalColor, safeBackground } from "./customize";
-import { useOverlayFocus } from "./overlayFocus";
+import { overlayAttributes, useOverlayFocus } from "./overlayFocus";
 
 type Attributes = HTMLAttributes<HTMLElement> & Record<`data-${string}`, string | number | boolean | undefined>;
 
@@ -63,6 +63,7 @@ export function AlertDialog(props: AlertDialogProps) {
   // Cancel is the safe default: it receives focus first, Tab stays
   // inside the dialog, and focus returns to the opener on close.
   useOverlayFocus(open, panelRef, {
+    lockScroll: true,
     onEscape: () => cancel(),
     initialFocus: ".stackdiorama-alert-dialog__cancel",
   });
@@ -75,7 +76,7 @@ export function AlertDialog(props: AlertDialogProps) {
       onClick={closeOnBackdrop ? cancel : undefined}
     >
       <div
-        {...attributes}
+        {...overlayAttributes(attributes)}
         ref={panelRef}
         tabIndex={-1}
         role="alertdialog"
@@ -209,7 +210,7 @@ export function BottomSheet(props: BottomSheetProps) {
     onSelect?.(choice);
     onOpenChange?.(false);
   };
-  useOverlayFocus(open, panelRef, { onEscape: () => close() });
+  useOverlayFocus(open, panelRef, { lockScroll: true, onEscape: () => close() });
 
   useEffect(() => {
     if (!open) {
@@ -246,7 +247,7 @@ export function BottomSheet(props: BottomSheetProps) {
       onClick={close}
     >
       <div
-        {...attributes}
+        {...overlayAttributes(attributes)}
         ref={panelRef}
         tabIndex={-1}
         role="dialog"
